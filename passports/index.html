@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Проверки на телефоне</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#F8F5EE;--surface:#FFFFFF;--sunken:#F4F1EA;--text:#1C1914;--muted:#72706D;--line:#E2E1E1;--accent:#4A6C58;--on-accent:#FFFFFF;--accent-text:#4A6C58;--warm:#8E5634;--on-warm:#FFFFFF;}
+@media (prefers-color-scheme: dark){:root{--bg:#111315;--surface:#1A1D21;--sunken:#22262B;--text:#EAE8E3;--muted:#B0AFAD;--line:#404244;--accent:#6B9A82;--on-accent:#111315;--accent-text:#6B9A82;--warm:#D4956E;--on-warm:#111315;}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-style:normal}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;line-height:1.2;margin:8px 0 6px;font-weight:700}
+h2{font-size:20px;line-height:1.25;margin:32px 0 12px;font-weight:700}
+h3{font-size:15px;margin:14px 0 4px;font-weight:600;color:var(--muted)}
+p{margin:0 0 8px}
+.lead{margin-bottom:12px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.card ol{margin:0;padding-left:22px}
+.card li{margin:0 0 4px}
+.note{color:var(--muted);font-size:15px;margin-top:8px}
+.answers{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button{font:inherit;font-weight:600;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--sunken);color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.answers button{flex:1 1 30%}
+button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+button[data-a="bad"][aria-pressed="true"]{background:var(--warm);color:var(--on-warm);border-color:var(--warm)}
+button[data-a="later"][aria-pressed="true"]{background:var(--sunken);color:var(--text);border:2px solid var(--text)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bad{display:none;margin-top:14px}
+.card[data-answer="bad"] .bad{display:block}
+label{display:block;font-weight:600;margin-bottom:6px}
+textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--sunken);color:var(--text)}
+.shot{display:flex;align-items:center;gap:12px;min-height:48px;margin:8px 0 0;font-weight:400}
+.shot input{width:26px;height:26px;margin:0;accent-color:var(--accent)}
+.end{margin-top:32px}
+.end button{width:100%;margin-bottom:10px}
+#copy{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#copied{color:var(--accent-text);font-weight:600;min-height:24px}
+#report{display:none;margin-top:8px;min-height:160px}
+</style>
+</head>
+<body>
+<main>
+<h1>Проверки на телефоне</h1>
+<p class="lead">Что не получается проверить сейчас — «Не сейчас».</p>
+<div class="bar" id="count" aria-live="polite">Пройдено 0 из 126</div>
+<h2>Свои данные у каждого аккаунта</h2>
+<section class="card" data-key="account-space#10" data-hash="52d730d5">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Выйди из аккаунта в Настройках → Аккаунт.</li><li>Войди в другой аккаунт и перезапусти Бу.</li><li>Посмотри на записи, виджеты и обои.</li></ol>
+<h3>Что должно получиться</h3><p>Записей прежнего аккаунта нет: пусто или записи второго аккаунта. Виджеты и обои прежнего аккаунта не показываются.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-account-space-10">Что видно на экране</label><textarea id="n-account-space-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Копия данных</h2>
+<section class="card" data-key="backup#10" data-hash="9d8aa241">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Открой экран «Бэкап и восстановление» и сделай копию в iCloud.</li><li>Удали Бу и поставь заново.</li><li>Снова открой «Бэкап и восстановление».</li></ol>
+<h3>Что должно получиться</h3><p>Копия из iCloud видна на экране.</p>
+<p class="note">Переустановка стирает записи на телефоне. Без свежей копии — «Не сейчас».</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-backup-10">Что видно на экране</label><textarea id="n-backup-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Чат с Бу</h2>
+<section class="card" data-key="boo-chat#9" data-hash="abd1ac49">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Напиши Бу в чате и сверни приложение, не дожидаясь ответа.</li><li>Повтори то же в тихие часы.</li></ol>
+<h3>Что должно получиться</h3><p>При свёрнутом чате приходит пуш «Бу ответил». Тихие часы соблюдаются.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-boo-chat-9">Что видно на экране</label><textarea id="n-boo-chat-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Монеты и звания</h2>
+<section class="card" data-key="coins#8" data-hash="ec5d1873">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Открой лист монет на iPhone.</li><li>Посмотри праздник нового звания, когда он появится.</li></ol>
+<h3>Что должно получиться</h3><p>Праздник звания и лист монет выглядят нормально.</p>
+<p class="note">Макета праздника нет — оценка на глаз.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-coins-8">Что видно на экране</label><textarea id="n-coins-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="coins#9" data-hash="48c33012">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Нужны два устройства с одним аккаунтом или телефон и веб.</li><li>На одном устройстве сними начисленную монету.</li><li>Дождись, пока изменение дойдёт до второго устройства.</li></ol>
+<h3>Что должно получиться</h3><p>На втором устройстве кошелёк уменьшился один раз и не больше, чем на снятое. Монета не возвращается и второй раз не снимается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-coins-9">Что видно на экране</label><textarea id="n-coins-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Доступ по тарифу</h2>
+<section class="card" data-key="entitlement#6" data-hash="448b6827">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Открой мягкий экран на iPhone.</li><li>Открой его же в браузере.</li></ol>
+<h3>Что должно получиться</h3><p>В обоих местах мягкий экран выглядит как в макете.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-entitlement-6">Что видно на экране</label><textarea id="n-entitlement-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Таблетки</h2>
+<section class="card" data-key="meds#9" data-hash="96664c38">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Дождись на iPhone пуша о таблетке и нажми в нём «Принято».</li><li>В другом пуше о таблетке нажми «Отложить».</li></ol>
+<h3>Что должно получиться</h3><p>Кнопки отмечают именно это время приёма и именно этого человека.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-meds-9">Что видно на экране</label><textarea id="n-meds-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Напоминания</h2>
+<section class="card" data-key="notifications#9" data-hash="8470ff13">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Дождись на iPhone напоминания и нажми в нём «Сделано».</li><li>В другом напоминании нажми «Отложить».</li></ol>
+<h3>Что должно получиться</h3><p>Нажатие доходит до приложения и срабатывает.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-notifications-9">Что видно на экране</label><textarea id="n-notifications-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Мысли в паркинге</h2>
+<section class="card" data-key="parking-thoughts#4" data-hash="5361e5a0">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь напоминание на мысль и дождись его времени.</li><li>Поставь напоминание на другую мысль и удали её или отправь в корзину.</li></ol>
+<h3>Что должно получиться</h3><p>В первом случае на iPhone приходит пуш. Во втором напоминание снято.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-parking-thoughts-4">Что видно на экране</label><textarea id="n-parking-thoughts-4"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="parking-thoughts#7" data-hash="7a6b780e">
+<div class="body">
+<h3>Что сделать</h3><ol><li>В другом приложении нажми «Поделиться» и отправь запись в Бу.</li><li>Отправь ту же запись ещё раз.</li><li>Открой паркинг в Бу.</li></ol>
+<h3>Что должно получиться</h3><p>В паркинге одна мысль, второй такой же нет.</p>
+<p class="note">Если запись прервалась на полпути, мысль появляется целиком при следующем открытии Бу. Если Бу нет в списке «Поделиться» — «Не сейчас».</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-parking-thoughts-7">Что видно на экране</label><textarea id="n-parking-thoughts-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Квесты и подсказки</h2>
+<section class="card" data-key="quest#10" data-hash="1590feda">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Открой таймлайн на виде «Месяц».</li><li>Открой вкладку Бу → «Квесты» вверху справа → мир «Мой день» → уровень «Первое дело» → задание «На завтра».</li></ol>
+<h3>Что должно получиться</h3><p>Пальчик ведёт обходным путём: зажать вкладку «Таймлайн», выбрать «День», открыть карточку дела.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-quest-10">Что видно на экране</label><textarea id="n-quest-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Настройки</h2>
+<section class="card" data-key="settings#9" data-hash="f75679a6">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Включи замок приложения: Face ID или код телефона.</li><li>Закрой приложение, открой и разблокируй.</li><li>Смени значок приложения.</li></ol>
+<h3>Что должно получиться</h3><p>Замок запирает и открывает без зацикливания. Значок на рабочем столе меняется.</p>
+<p class="note">При смене значка iOS показывает своё окошко — так и должно быть.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-settings-9">Что видно на экране</label><textarea id="n-settings-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Друзья и общие календари</h2>
+<section class="card" data-key="shared-calendar#9" data-hash="2253a3e3">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Нужны два телефона.</li><li>С первого отправь приглашение по ссылке, на втором открой ссылку и вступи.</li><li>Заведи общее дело.</li><li>Отметь его на одном из телефонов.</li></ol>
+<h3>Что должно получиться</h3><p>Общее дело и отметка сходятся на обоих телефонах без дублей. Второму приходит пуш «сделано».</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-shared-calendar-9">Что видно на экране</label><textarea id="n-shared-calendar-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Синхронизация между устройствами</h2>
+<section class="card" data-key="sync#12" data-hash="c9ff266e">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Войди в один аккаунт на двух iPhone.</li><li>Сделай правку на первом.</li><li>Сделай ещё одну правку и сразу сверни приложение.</li></ol>
+<h3>Что должно получиться</h3><p>Обе правки доехали на второй iPhone — и та, после которой приложение сразу свернули.</p>
+<p class="note">Нужен второй iPhone (например, Насти). Нет его — «Не сейчас».</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-sync-12">Что видно на экране</label><textarea id="n-sync-12"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Ключи синхронизации</h2>
+<section class="card" data-key="sync-crypto#10" data-hash="ec55298b">
+<div class="body">
+<h3>Что сделать</h3><ol><li>На втором iPhone войди в тот же аккаунт.</li><li>Перезапусти Бу на втором iPhone.</li></ol>
+<h3>Что должно получиться</h3><p>Записи из облака открылись на втором iPhone. После перезапуска записи на месте, входить заново не нужно.</p>
+<p class="note">Нужен второй iPhone (например, Насти). Нет его — «Не сейчас».</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-sync-crypto-10">Что видно на экране</label><textarea id="n-sync-crypto-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Облачная копия при входе</h2>
+<section class="card" data-key="sync-restore#10" data-hash="fa346fff">
+<div class="body">
+<h3>Что сделать</h3><ol><li>На втором iPhone, где в Бу ещё не входили в аккаунт, войди в тот же аккаунт.</li><li>Посреди загрузки, пока полоска «С возвращением!» не дошла до конца, включи авиарежим.</li><li>Подожди полминуты и выключи авиарежим.</li></ol>
+<h3>Что должно получиться</h3><p>В авиарежиме полоска не доходит до конца. После выключения авиарежима она доходит до конца, и все записи на месте. Вопросов не было.</p>
+<p class="note">Нужен второй iPhone (например, Насти). Нет его — «Не сейчас». Загрузка успела закончиться раньше авиарежима — «Не сейчас».</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-sync-restore-10">Что видно на экране</label><textarea id="n-sync-restore-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Общие календари между телефонами</h2>
+<section class="card" data-key="sync-spaces#11" data-hash="6f26b2d0">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Заведи пробный общий календарь на двух iPhone, чтобы не задеть живые общие дела.</li><li>Измени дело в этом календаре на первом.</li><li>Исключи второго человека из пробного календаря.</li></ol>
+<h3>Что должно получиться</h3><p>Правка доехала на второй iPhone. После исключения календарь у исключённого пропал.</p>
+<p class="note">Нужен второй iPhone (например, Насти). Нет его — «Не сейчас».</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-sync-spaces-11">Что видно на экране</label><textarea id="n-sync-spaces-11"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Детали дела</h2>
+<section class="card" data-key="task-card#10" data-hash="3f427ab9">
+<div class="body">
+<h3>Что сделать</h3><ol><li>В деле прикрепи фото с камеры, фото из галереи и документ из «Файлов».</li><li>Открой каждое вложение.</li><li>Убери вложение.</li></ol>
+<h3>Что должно получиться</h3><p>Всё прикрепляется и открывается. Вложение убирается, при этом есть «Отменить».</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-task-card-10">Что видно на экране</label><textarea id="n-task-card-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Главный экран с лентой дня</h2>
+<section class="card" data-key="timeline#3" data-hash="52c4adbd">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Открой Покупки и пролистай список до конца.</li><li>Открой папку в паркинге и пролистай до конца.</li><li>Открой рутину и шторку, которая выезжает снизу.</li><li>Открой «Друзья и общие календари», если они есть, и пролистай до конца.</li></ol>
+<h3>Что должно получиться</h3><p>Последняя кнопка и низ шторки видны целиком, не под плавающей панелью вкладок.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-timeline-3">Что видно на экране</label><textarea id="n-timeline-3"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Картинка дня на экране блокировки</h2>
+<section class="card" data-key="wallpaper#8" data-hash="44d58366">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Нужен iPhone с настроенной автоматизацией «Бу закрывается».</li><li>Закрой Бу.</li><li>Посмотри на экран блокировки.</li></ol>
+<h3>Что должно получиться</h3><p>Обои на экране блокировки сменились на свежую картинку дня, а не на прошлую.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-wallpaper-8">Что видно на экране</label><textarea id="n-wallpaper-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — выгрузить голову»</h2>
+<section class="card" data-key="widget-braindump-ios#4" data-hash="4451d9ec">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь «Бу — выгрузить голову» на экран блокировки.</li><li>Нажми на него и разблокируй телефон.</li></ol>
+<h3>Что должно получиться</h3><p>Открывается выгрузка, как с рабочего стола, и запись начинается сама.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-braindump-ios-4">Что видно на экране</label><textarea id="n-widget-braindump-ios-4"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-braindump-ios#5" data-hash="e329f4d3">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Нажми виджет и наговори мысль.</li><li>Закончи выгрузку и открой паркинг.</li></ol>
+<h3>Что должно получиться</h3><p>Записанная мысль лежит в паркинге.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-braindump-ios-5">Что видно на экране</label><textarea id="n-widget-braindump-ios-5"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-braindump-ios#6" data-hash="f9b0b0c3">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — выгрузить голову».</li><li>Поставь маленький вариант на рабочий стол.</li><li>Добавь на экран блокировки круглый вариант: долго нажми на экран блокировки → «Настроить» → «Экран блокировки» → «Добавить виджеты».</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Маленький вариант ставится; на экране блокировки стоит круглый вариант. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-braindump-ios-6">Что видно на экране</label><textarea id="n-widget-braindump-ios-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-braindump-ios#7" data-hash="751cdc1f">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь виджет на рабочий стол и посмотри на него.</li><li>Открой Бу, закрой его и снова посмотри на виджет.</li></ol>
+<h3>Что должно получиться</h3><p>Виджет не белый и не пустой: видна кнопка выгрузки. После открытия Бу он такой же.</p>
+<p class="note">Обновлять в этом виджете нечего: он всегда одна и та же кнопка.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-braindump-ios-7">Что видно на экране</label><textarea id="n-widget-braindump-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — написать»</h2>
+<section class="card" data-key="widget-chat-ios#4" data-hash="34ffdc70">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Нажми виджет «Бу — написать».</li></ol>
+<h3>Что должно получиться</h3><p>Открывается вкладка Бу, поле ввода в фокусе, клавиатура поднята. Само ничего не отправилось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-chat-ios-4">Что видно на экране</label><textarea id="n-widget-chat-ios-4"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-chat-ios#5" data-hash="9ac61817">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Закрой Бу полностью: смахни его из списка открытых приложений.</li><li>Нажми виджет «Бу — написать».</li></ol>
+<h3>Что должно получиться</h3><p>Открывается чат с Бу, а не главный экран.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-chat-ios-5">Что видно на экране</label><textarea id="n-widget-chat-ios-5"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-chat-ios#6" data-hash="62bb1673">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — написать».</li><li>Поставь маленький вариант на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Маленький вариант ставится. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-chat-ios-6">Что видно на экране</label><textarea id="n-widget-chat-ios-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-chat-ios#7" data-hash="751cdc1f">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь виджет на рабочий стол и посмотри на него.</li><li>Открой Бу, закрой его и снова посмотри на виджет.</li></ol>
+<h3>Что должно получиться</h3><p>Виджет не белый и не пустой: видна кнопка «Написать Бу». После открытия Бу он такой же.</p>
+<p class="note">Обновлять в этом виджете нечего: он всегда одна и та же кнопка.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-chat-ios-7">Что видно на экране</label><textarea id="n-widget-chat-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — собери свой»</h2>
+<section class="card" data-key="widget-compose-ios#6" data-hash="efb0ecce">
+<div class="body">
+<h3>Что сделать</h3><ol><li>В «Бу — собери свой» нажми блок «Радость».</li><li>Потом нажми блок «Благодарность».</li></ol>
+<h3>Что должно получиться</h3><p>Каждый блок открывает быструю запись с камерой.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-compose-ios-6">Что видно на экране</label><textarea id="n-widget-compose-ios-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-compose-ios#7" data-hash="5ab4898e">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на виджет и выбери «Изменить виджет».</li><li>Выбери блоки, один оставь пустым.</li></ol>
+<h3>Что должно получиться</h3><p>Выбранные блоки появились в виджете. На месте пустого блока нет дыры.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-compose-ios-7">Что видно на экране</label><textarea id="n-widget-compose-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-compose-ios#8" data-hash="c4d0ad7e">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Отметь в блоках дело, таблетку, покупку, шаг рутины и платёж.</li><li>Посмотри на отдельный виджет того же вида, например «Бу — таблетки».</li></ol>
+<h3>Что должно получиться</h3><p>Каждая отметка срабатывает сразу и видна в отдельном виджете того же вида.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-compose-ios-8">Что видно на экране</label><textarea id="n-widget-compose-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-compose-ios#9" data-hash="dd6f8ef9">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — собери свой».</li><li>Поставь большой вариант на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Большой вариант ставится. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-compose-ios-9">Что видно на экране</label><textarea id="n-widget-compose-ios-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-compose-ios#10" data-hash="7ac26fbb">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь «Бу — собери свой», долго нажми на него → «Изменить виджет» и во всех блоках выбери «Пусто».</li><li>Там же выбери в первом блоке «Дела», добавь в Бу дело на сегодня и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>Со всеми блоками «Пусто» виджет не белый: в нём подсказка, как выбрать блоки. Новое дело появилось в блоке «Дела» само, ставить виджет заново не пришлось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-compose-ios-10">Что видно на экране</label><textarea id="n-widget-compose-ios-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — дневники»</h2>
+<section class="card" data-key="widget-diaries-ios#5" data-hash="3668f023">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь «Бу — дневники» среднего размера.</li><li>Нажми по очереди каждый кружок.</li></ol>
+<h3>Что должно получиться</h3><p>Каждый кружок открывает свой дневник: эмоции, радость, благодарность, баланс.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-diaries-ios-5">Что видно на экране</label><textarea id="n-widget-diaries-ios-5"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-diaries-ios#6" data-hash="f0ba084a">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь «Бу — дневники» маленького размера.</li><li>Нажми на стопку.</li></ol>
+<h3>Что должно получиться</h3><p>Открывается список дневников.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-diaries-ios-6">Что видно на экране</label><textarea id="n-widget-diaries-ios-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-diaries-ios#7" data-hash="187328b2">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — дневники».</li><li>Поставь по очереди маленький и средний варианты на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Ставится каждый вариант: маленький и средний. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-diaries-ios-7">Что видно на экране</label><textarea id="n-widget-diaries-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-diaries-ios#8" data-hash="3428c986">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь средний вариант в день, когда записей за сегодня ещё нет.</li><li>Запиши в Бу радость дня и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>Виджет не белый и не пустой: у дневников написано «пока тихо». У «Радость» само стало «есть», ставить виджет заново не пришлось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-diaries-ios-8">Что видно на экране</label><textarea id="n-widget-diaries-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — эмоция»</h2>
+<section class="card" data-key="widget-emotion-ios#3" data-hash="d9fb5d3a">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь «Бу — эмоция» большого размера.</li><li>Выбери эмоции тапом, одну сними, поменяй силу.</li><li>Нажми «Сохранить».</li></ol>
+<h3>Что должно получиться</h3><p>Эмоции выбираются и снимаются, сила меняется. Запись попала в дневник эмоций, приложение не открывалось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-emotion-ios-3">Что видно на экране</label><textarea id="n-widget-emotion-ios-3"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-emotion-ios#4" data-hash="24def756">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Сохрани эмоцию из виджета.</li><li>Открой Бу и дневник эмоций.</li><li>Посмотри на виджет.</li></ol>
+<h3>Что должно получиться</h3><p>Запись видна в дневнике эмоций. В виджете выбор сброшен.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-emotion-ios-4">Что видно на экране</label><textarea id="n-widget-emotion-ios-4"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-emotion-ios#5" data-hash="dc03fcc6">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — эмоция».</li><li>Полистай его варианты вбок.</li></ol>
+<h3>Что должно получиться</h3><p>Маленького размера нет: только средний и большой.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-emotion-ios-5">Что видно на экране</label><textarea id="n-widget-emotion-ios-5"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-emotion-ios#6" data-hash="5eeca2e4">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — эмоция».</li><li>Поставь по очереди средний и большой варианты на рабочий стол.</li><li>Добавь на экран блокировки круглый вариант: долго нажми на экран блокировки → «Настроить» → «Экран блокировки» → «Добавить виджеты».</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Ставится каждый вариант: средний и большой; на экране блокировки стоит круглый вариант. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-emotion-ios-6">Что видно на экране</label><textarea id="n-widget-emotion-ios-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-emotion-ios#7" data-hash="26af42e5">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь средний вариант и ничего в нём не выбирай.</li><li>Поставь круглый вариант на экран блокировки.</li><li>Запиши в Бу эмоцию и заблокируй телефон.</li></ol>
+<h3>Что должно получиться</h3><p>Средний вариант не белый и не пустой. В круглом на экране блокировки сам появился значок записанной эмоции, ставить виджет заново не пришлось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-emotion-ios-7">Что видно на экране</label><textarea id="n-widget-emotion-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — жидкость»</h2>
+<section class="card" data-key="widget-fluid-ios#7" data-hash="90966039">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Нажми на сосуд в «Бу — жидкость».</li><li>Нажми ↩.</li><li>Открой Бу.</li></ol>
+<h3>Что должно получиться</h3><p>Порция добавляется сразу, ↩ убирает последнюю. В приложении порций столько же, сколько в виджете.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-fluid-ios-7">Что видно на экране</label><textarea id="n-widget-fluid-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-fluid-ios#8" data-hash="f8cc6d1e">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на виджет и выбери «Изменить виджет».</li></ol>
+<h3>Что должно получиться</h3><p>Можно выбрать напиток.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-fluid-ios-8">Что видно на экране</label><textarea id="n-widget-fluid-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-fluid-ios#9" data-hash="ef473245">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — жидкость».</li><li>Поставь по очереди маленький и средний варианты на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Ставится каждый вариант: маленький и средний. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-fluid-ios-9">Что видно на экране</label><textarea id="n-widget-fluid-ios-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-fluid-ios#10" data-hash="68f2a51a">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь виджет и не выбирай напиток: он сам возьмёт первый. Посмотри на него.</li><li>Долго нажми на виджет → «Изменить виджет» и выбери трекер воды.</li><li>Добавь в Бу порцию воды и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>Без выбора виджет не белый и не пустой, показывает первый трекер. Число порций воды в виджете выросло само, ставить виджет заново не пришлось.</p>
+<p class="note">Пустой вид (когда нечего показывать) без удаления данных не проверить, поэтому проверяется обычный.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-fluid-ios-10">Что видно на экране</label><textarea id="n-widget-fluid-ios-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — фокус»</h2>
+<section class="card" data-key="widget-focus-ios#7" data-hash="02161275">
+<div class="body">
+<h3>Что сделать</h3><ol><li>В «Бу — фокус» нажми «Начать».</li><li>Потом нажми «+5 минут», «Пропустить» и «Готово».</li></ol>
+<h3>Что должно получиться</h3><p>Каждая кнопка срабатывает сразу, приложение не открывается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-focus-ios-7">Что видно на экране</label><textarea id="n-widget-focus-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-focus-ios#8" data-hash="e2b68646">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — фокус».</li><li>Поставь по очереди маленький, средний и большой варианты на рабочий стол.</li><li>Добавь на экран блокировки прямоугольный вариант и строку над часами: долго нажми на экран блокировки → «Настроить» → «Экран блокировки» → «Добавить виджеты».</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Ставится каждый вариант: маленький, средний и большой; на экране блокировки стоят прямоугольный вариант и строка над часами. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-focus-ios-8">Что видно на экране</label><textarea id="n-widget-focus-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-focus-ios#9" data-hash="5fdef667">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Посмотри на виджет, когда фокус не идёт и текущего дела нет.</li><li>Начни в Бу фокус на любом деле и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>Без фокуса виджет не белый и не пустой. Потом он сам показывает идущий таймер и это дело, ставить виджет заново не пришлось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-focus-ios-9">Что видно на экране</label><textarea id="n-widget-focus-ios-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — важные покупки»</h2>
+<section class="card" data-key="widget-important-shopping-ios#5" data-hash="2d0bb35b">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Отметь огоньком пару покупок в Бу.</li><li>Посмотри на «Бу — важные покупки».</li><li>Сними огонёк с одной покупки.</li></ol>
+<h3>Что должно получиться</h3><p>В виджете только покупки с огоньком. Покупка без огонька из виджета ушла.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-important-shopping-ios-5">Что видно на экране</label><textarea id="n-widget-important-shopping-ios-5"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-important-shopping-ios#6" data-hash="b367bf4d">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Нажми кружок у покупки в виджете.</li><li>Открой покупки в Бу.</li></ol>
+<h3>Что должно получиться</h3><p>Покупка отмечена сразу, в приложении она тоже куплена.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-important-shopping-ios-6">Что видно на экране</label><textarea id="n-widget-important-shopping-ios-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-important-shopping-ios#7" data-hash="35ebfb52">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — важные покупки».</li><li>Поставь по очереди маленький и средний варианты на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Ставится каждый вариант: маленький и средний. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-important-shopping-ios-7">Что видно на экране</label><textarea id="n-widget-important-shopping-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-important-shopping-ios#8" data-hash="89fc8f88">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Посмотри на виджет, когда покупок с огоньком нет.</li><li>Добавь в Бу покупку с огоньком и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>Без покупок виджет не белый и не пустой. Новая покупка с огоньком появилась в виджете сама, ставить виджет заново не пришлось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-important-shopping-ios-8">Что видно на экране</label><textarea id="n-widget-important-shopping-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — быстрый доступ»</h2>
+<section class="card" data-key="widget-launcher-ios#4" data-hash="d10f7059">
+<div class="body">
+<h3>Что сделать</h3><ol><li>В «Бу — быстрый доступ» нажми «Благодарность», потом «Радость».</li><li>Нажми «Покупки», потом «Музыка».</li></ol>
+<h3>Что должно получиться</h3><p>«Благодарность» и «Радость» открывают запись с камерой, «Покупки» — добавление покупки, «Музыка» — звуки.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-launcher-ios-4">Что видно на экране</label><textarea id="n-widget-launcher-ios-4"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-launcher-ios#5" data-hash="863ca6c7">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Посмотри на плитки виджета.</li></ol>
+<h3>Что должно получиться</h3><p>Подписи не обрезаны, значки нарисованы, эмодзи нет.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-launcher-ios-5">Что видно на экране</label><textarea id="n-widget-launcher-ios-5"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-launcher-ios#6" data-hash="f19af770">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — быстрый доступ».</li><li>Поставь средний вариант на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Средний вариант ставится. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-launcher-ios-6">Что видно на экране</label><textarea id="n-widget-launcher-ios-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-launcher-ios#7" data-hash="6ac93c74">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь виджет на рабочий стол и посмотри на него.</li><li>Открой Бу, закрой его и снова посмотри на виджет.</li></ol>
+<h3>Что должно получиться</h3><p>Виджет не белый и не пустой: видны все восемь плиток. После открытия Бу он такой же.</p>
+<p class="note">Обновлять в этом виджете нечего: плитки всегда те же.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-launcher-ios-7">Что видно на экране</label><textarea id="n-widget-launcher-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Баннер фокуса на экране блокировки</h2>
+<section class="card" data-key="widget-live-activity-ios#5" data-hash="44743eb5">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Начни фокус на деле с шагами.</li><li>Заблокируй телефон.</li></ol>
+<h3>Что должно получиться</h3><p>На экране блокировки баннер: кольцо таймера, дело и шаги с галочками.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-live-activity-ios-5">Что видно на экране</label><textarea id="n-widget-live-activity-ios-5"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-live-activity-ios#6" data-hash="66e676aa">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Дождись нуля таймера на баннере.</li><li>Нажимай «+5 минут» каждый раз, когда таймер доходит до нуля.</li></ol>
+<h3>Что должно получиться</h3><p>На нуле на баннере есть и «+5 минут», и «Готово». После третьего раза остаётся только «Готово».</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-live-activity-ios-6">Что видно на экране</label><textarea id="n-widget-live-activity-ios-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-live-activity-ios#7" data-hash="7f09c642">
+<div class="body">
+<h3>Что сделать</h3><ol><li>На баннере нажми «Следующая задача».</li><li>Потом нажми «Завершить фокус».</li></ol>
+<h3>Что должно получиться</h3><p>Баннер перешёл на следующее дело. После «Завершить фокус» баннер пропал.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-live-activity-ios-7">Что видно на экране</label><textarea id="n-widget-live-activity-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-live-activity-ios#8" data-hash="0b7a5441">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Начни фокус и сверни Бу.</li><li>Посмотри на Dynamic Island, потом долго нажми на него.</li></ol>
+<h3>Что должно получиться</h3><p>В свёрнутом виде виден таймер, в развёрнутом — дело и галочка шага.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-live-activity-ios-8">Что видно на экране</label><textarea id="n-widget-live-activity-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-live-activity-ios#9" data-hash="69eb0f10">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Во время фокуса отметь шаг в виджете «Бу — фокус».</li><li>Открой Бу и посмотри на баннер.</li></ol>
+<h3>Что должно получиться</h3><p>После входа в приложение шаг отмечен и на баннере.</p>
+<p class="note">Сразу, без входа в приложение, баннер не обновится — так устроен iOS.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-live-activity-ios-9">Что видно на экране</label><textarea id="n-widget-live-activity-ios-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — таблетки»</h2>
+<section class="card" data-key="widget-meds-ios#9" data-hash="bb6e599a">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Нажми кружок таблетки в «Бу — таблетки».</li><li>Открой таблетки в Бу.</li></ol>
+<h3>Что должно получиться</h3><p>Приём отмечен сразу. В приложении отмечена именно эта таблетка.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-meds-ios-9">Что видно на экране</label><textarea id="n-widget-meds-ios-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-meds-ios#10" data-hash="d415306d">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — таблетки».</li><li>Поставь по очереди маленький, средний и большой варианты на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Ставится каждый вариант: маленький, средний и большой. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-meds-ios-10">Что видно на экране</label><textarea id="n-widget-meds-ios-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-meds-ios#11" data-hash="0ad5d74e">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Посмотри на виджет в день, когда таблеток на сегодня нет.</li><li>Добавь в Бу таблетку с приёмом на сегодня и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>Без таблеток виджет не белый и не пустой. Новая таблетка появилась в виджете сама, ставить виджет заново не пришлось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-meds-ios-11">Что видно на экране</label><textarea id="n-widget-meds-ios-11"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — моя рутина»</h2>
+<section class="card" data-key="widget-my-routine-ios#5" data-hash="2b710b69">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на «Бу — моя рутина» и выбери «Изменить виджет».</li><li>Выбери рутину.</li><li>Перезагрузи телефон.</li></ol>
+<h3>Что должно получиться</h3><p>В списке твои рутины. После перезагрузки выбрана та же рутина.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-my-routine-ios-5">Что видно на экране</label><textarea id="n-widget-my-routine-ios-5"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-my-routine-ios#6" data-hash="2d02821a">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Нажми шаг в виджете.</li><li>Нажми его ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Отметка ставится и снимается сразу.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-my-routine-ios-6">Что видно на экране</label><textarea id="n-widget-my-routine-ios-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-my-routine-ios#7" data-hash="8e2c8f2a">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — моя рутина».</li><li>Поставь по очереди маленький и средний варианты на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Ставится каждый вариант: маленький и средний. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-my-routine-ios-7">Что видно на экране</label><textarea id="n-widget-my-routine-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-my-routine-ios#8" data-hash="24f88ed5">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь виджет и не выбирай рутину: он сам возьмёт первый. Посмотри на него.</li><li>Долго нажми на виджет → «Изменить виджет» и выбери рутину.</li><li>Добавь в эту рутину шаг в Бу и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>Без выбора виджет не белый и не пустой, показывает первую рутину. Новый шаг появился в виджете сам, ставить виджет заново не пришлось.</p>
+<p class="note">Пустой вид (когда нечего показывать) без удаления данных не проверить, поэтому проверяется обычный.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-my-routine-ios-8">Что видно на экране</label><textarea id="n-widget-my-routine-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Паника»</h2>
+<section class="card" data-key="widget-panic-ios#4" data-hash="bff7ba14">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь «Паника» на экран блокировки.</li><li>Нажми круглый значок и разблокируй телефон.</li></ol>
+<h3>Что должно получиться</h3><p>Открывается экран паники.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-panic-ios-4">Что видно на экране</label><textarea id="n-widget-panic-ios-4"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-panic-ios#5" data-hash="39a419aa">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Закрой Бу полностью: смахни его из списка открытых приложений.</li><li>Нажми виджет «Паника».</li></ol>
+<h3>Что должно получиться</h3><p>Сразу открывается экран паники, а не главный экран.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-panic-ios-5">Что видно на экране</label><textarea id="n-widget-panic-ios-5"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-panic-ios#6" data-hash="d1bc1423">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Паника».</li><li>Поставь маленький вариант на рабочий стол.</li><li>Добавь на экран блокировки круглый вариант: долго нажми на экран блокировки → «Настроить» → «Экран блокировки» → «Добавить виджеты».</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Маленький вариант ставится; на экране блокировки стоит круглый вариант. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-panic-ios-6">Что видно на экране</label><textarea id="n-widget-panic-ios-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-panic-ios#7" data-hash="751cdc1f">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь виджет на рабочий стол и посмотри на него.</li><li>Открой Бу, закрой его и снова посмотри на виджет.</li></ol>
+<h3>Что должно получиться</h3><p>Виджет не белый и не пустой: видна кнопка «Паника». После открытия Бу он такой же.</p>
+<p class="note">Обновлять в этом виджете нечего: он всегда одна и та же кнопка.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-panic-ios-7">Что видно на экране</label><textarea id="n-widget-panic-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — платежи»</h2>
+<section class="card" data-key="widget-payments-ios#7" data-hash="f2176b7b">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Нажми квадрат у платежа в «Бу — платежи».</li><li>Открой платежи в Бу.</li></ol>
+<h3>Что должно получиться</h3><p>Платёж отмечен оплаченным сразу, в приложении тоже.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-payments-ios-7">Что видно на экране</label><textarea id="n-widget-payments-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-payments-ios#8" data-hash="9109a158">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — платежи».</li><li>Поставь по очереди средний и большой варианты на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Ставится каждый вариант: средний и большой. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-payments-ios-8">Что видно на экране</label><textarea id="n-widget-payments-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-payments-ios#9" data-hash="11268634">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Посмотри на виджет, когда неоплаченных платежей нет.</li><li>Добавь в Бу неоплаченный платёж в этом месяце и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>Без платежей виджет не белый и не пустой. Новый платёж появился в виджете сам, ставить виджет заново не пришлось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-payments-ios-9">Что видно на экране</label><textarea id="n-widget-payments-ios-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Благодарность — фото»</h2>
+<section class="card" data-key="widget-quick-gratitude-ios#6" data-hash="903e4f46">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Нажми «Благодарность — фото».</li><li>Сделай снимок и сохрани.</li><li>Открой дневник благодарности.</li></ol>
+<h3>Что должно получиться</h3><p>Камера открылась сразу. Снимок лежит в дневнике благодарности за сегодня.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-quick-gratitude-ios-6">Что видно на экране</label><textarea id="n-widget-quick-gratitude-ios-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-quick-gratitude-ios#7" data-hash="57f4fe9a">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Запрети Бу доступ к камере в Настройках iPhone.</li><li>Нажми виджет.</li></ol>
+<h3>Что должно получиться</h3><p>Приложение не падает, запись можно сделать текстом.</p>
+<p class="note">Потом верни доступ к камере.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-quick-gratitude-ios-7">Что видно на экране</label><textarea id="n-widget-quick-gratitude-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-quick-gratitude-ios#8" data-hash="c916a2f1">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Благодарность — фото».</li><li>Поставь маленький вариант на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Маленький вариант ставится. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-quick-gratitude-ios-8">Что видно на экране</label><textarea id="n-widget-quick-gratitude-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-quick-gratitude-ios#9" data-hash="751cdc1f">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь виджет на рабочий стол и посмотри на него.</li><li>Открой Бу, закрой его и снова посмотри на виджет.</li></ol>
+<h3>Что должно получиться</h3><p>Виджет не белый и не пустой: видна кнопка камеры. После открытия Бу он такой же.</p>
+<p class="note">Обновлять в этом виджете нечего: он всегда одна и та же кнопка.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-quick-gratitude-ios-9">Что видно на экране</label><textarea id="n-widget-quick-gratitude-ios-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Радость — фото»</h2>
+<section class="card" data-key="widget-quick-joy-ios#6" data-hash="59311024">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Нажми «Радость — фото».</li><li>Сделай снимок и сохрани.</li><li>Открой дневник радости.</li></ol>
+<h3>Что должно получиться</h3><p>Камера открылась сразу. Снимок лежит в дневнике радости за сегодня.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-quick-joy-ios-6">Что видно на экране</label><textarea id="n-widget-quick-joy-ios-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-quick-joy-ios#7" data-hash="57f4fe9a">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Запрети Бу доступ к камере в Настройках iPhone.</li><li>Нажми виджет.</li></ol>
+<h3>Что должно получиться</h3><p>Приложение не падает, запись можно сделать текстом.</p>
+<p class="note">Потом верни доступ к камере.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-quick-joy-ios-7">Что видно на экране</label><textarea id="n-widget-quick-joy-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-quick-joy-ios#8" data-hash="342f0d90">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Радость — фото».</li><li>Поставь маленький вариант на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Маленький вариант ставится. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-quick-joy-ios-8">Что видно на экране</label><textarea id="n-widget-quick-joy-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-quick-joy-ios#9" data-hash="751cdc1f">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь виджет на рабочий стол и посмотри на него.</li><li>Открой Бу, закрой его и снова посмотри на виджет.</li></ol>
+<h3>Что должно получиться</h3><p>Виджет не белый и не пустой: видна кнопка камеры. После открытия Бу он такой же.</p>
+<p class="note">Обновлять в этом виджете нечего: он всегда одна и та же кнопка.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-quick-joy-ios-9">Что видно на экране</label><textarea id="n-widget-quick-joy-ios-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — кольца дня»</h2>
+<section class="card" data-key="widget-rings-ios#7" data-hash="a54c1122">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь «Бу — кольца дня» большого размера.</li><li>Нажми по очереди кружки дневников.</li></ol>
+<h3>Что должно получиться</h3><p>Каждый кружок открывает свой дневник.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-rings-ios-7">Что видно на экране</label><textarea id="n-widget-rings-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-rings-ios#8" data-hash="ee4db914">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — кольца дня».</li><li>Поставь по очереди средний и большой варианты на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Ставится каждый вариант: средний и большой. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-rings-ios-8">Что видно на экране</label><textarea id="n-widget-rings-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-rings-ios#9" data-hash="bbb09578">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Посмотри на виджет рано утром, когда ещё нет ни дел, ни монет, ни шагов.</li><li>Добавь в Бу дело на сегодня, отметь его сделанным и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>Пустой день: виджет не белый и не пустой. Кольцо дел в виджете заполнилось само, ставить виджет заново не пришлось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-rings-ios-9">Что видно на экране</label><textarea id="n-widget-rings-ios-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — рутина: утро и вечер»</h2>
+<section class="card" data-key="widget-routine-ios#7" data-hash="b1545468">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Нажми шаг в «Бу — рутина: утро и вечер», потом ещё раз и снова отметь.</li><li>Открой рутину в Бу.</li></ol>
+<h3>Что должно получиться</h3><p>Отметка ставится и снимается сразу. В приложении шаг отмечен так же.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-routine-ios-7">Что видно на экране</label><textarea id="n-widget-routine-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-routine-ios#8" data-hash="9fa86c2a">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — рутина: утро и вечер».</li><li>Поставь по очереди маленький и средний варианты на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Ставится каждый вариант: маленький и средний. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-routine-ios-8">Что видно на экране</label><textarea id="n-widget-routine-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-routine-ios#9" data-hash="71cd460a">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Посмотри на виджет, когда в рутине нет шагов.</li><li>Добавь шаг в ту рутину, что сейчас по часам (утреннюю или вечернюю), и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>Без шагов виджет не белый и не пустой. Новый шаг появился в виджете сам, ставить виджет заново не пришлось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-routine-ios-9">Что видно на экране</label><textarea id="n-widget-routine-ios-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — покупки»</h2>
+<section class="card" data-key="widget-shopping-ios#6" data-hash="92808cea">
+<div class="body">
+<h3>Что сделать</h3><ol><li>В «Бу — покупки» нажми на название товара.</li><li>Вернись и нажми кружок у товара.</li></ol>
+<h3>Что должно получиться</h3><p>Тап по названию открывает покупки и ничего не отмечает. Отмечает только кружок.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-shopping-ios-6">Что видно на экране</label><textarea id="n-widget-shopping-ios-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-shopping-ios#7" data-hash="81a19ef0">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Добавь покупку с длинным названием и одну с огоньком.</li><li>Посмотри на виджет.</li></ol>
+<h3>Что должно получиться</h3><p>Название видно целиком, покупки с огоньком идут первыми.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-shopping-ios-7">Что видно на экране</label><textarea id="n-widget-shopping-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-shopping-ios#8" data-hash="9a1d816d">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — покупки».</li><li>Поставь по очереди маленький, средний и большой варианты на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Ставится каждый вариант: маленький, средний и большой. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-shopping-ios-8">Что видно на экране</label><textarea id="n-widget-shopping-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-shopping-ios#9" data-hash="5e846871">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Посмотри на виджет, когда список покупок пуст.</li><li>Добавь в Бу покупку и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>С пустым списком виджет не белый и не пустой. Новая покупка появилась в виджете сама, ставить виджет заново не пришлось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-shopping-ios-9">Что видно на экране</label><textarea id="n-widget-shopping-ios-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — звуки»</h2>
+<section class="card" data-key="widget-sounds-ios#6" data-hash="0c14edea">
+<div class="body">
+<h3>Что сделать</h3><ol><li>В «Бу — звуки» нажми пуск, потом паузу.</li></ol>
+<h3>Что должно получиться</h3><p>Звук включается и выключается без открытия приложения. Значок в виджете совпадает с тем, что слышно.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-sounds-ios-6">Что видно на экране</label><textarea id="n-widget-sounds-ios-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-sounds-ios#7" data-hash="4610c2b0">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Нажми в виджете избранный набор звуков.</li><li>В среднем размере поставь таймер.</li></ol>
+<h3>Что должно получиться</h3><p>Играет именно выбранный набор. Звук выключается, когда таймер кончился.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-sounds-ios-7">Что видно на экране</label><textarea id="n-widget-sounds-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-sounds-ios#8" data-hash="f6c4417e">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — звуки».</li><li>Поставь по очереди маленький и средний варианты на рабочий стол.</li><li>Добавь на экран блокировки круглый вариант: долго нажми на экран блокировки → «Настроить» → «Экран блокировки» → «Добавить виджеты».</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Ставится каждый вариант: маленький и средний; на экране блокировки стоит круглый вариант. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-sounds-ios-8">Что видно на экране</label><textarea id="n-widget-sounds-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-sounds-ios#9" data-hash="63b2affa">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Посмотри на виджет, когда ничего не играет и избранного нет.</li><li>Включи в Бу любой фоновый звук и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>В тишине виджет не белый и не пустой. Потом он сам показывает, что звук играет, ставить виджет заново не пришлось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-sounds-ios-9">Что видно на экране</label><textarea id="n-widget-sounds-ios-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — шаги»</h2>
+<section class="card" data-key="widget-steps-ios#4" data-hash="73055c94">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Сравни число шагов в «Бу — шаги» и в Профиле.</li><li>Прогуляйся, открой Бу и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>Числа совпадают. После прогулки число в виджете выросло.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-steps-ios-4">Что видно на экране</label><textarea id="n-widget-steps-ios-4"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-steps-ios#5" data-hash="9f8ecf1c">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Запрети Бу доступ к шагам в приложении «Здоровье».</li><li>Посмотри на виджет.</li></ol>
+<h3>Что должно получиться</h3><p>Виджет не падает и не показывает чужое число.</p>
+<p class="note">Потом верни доступ к шагам.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-steps-ios-5">Что видно на экране</label><textarea id="n-widget-steps-ios-5"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-steps-ios#6" data-hash="a0090fb6">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — шаги».</li><li>Поставь маленький вариант на рабочий стол.</li><li>Добавь на экран блокировки круглый вариант: долго нажми на экран блокировки → «Настроить» → «Экран блокировки» → «Добавить виджеты».</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Маленький вариант ставится; на экране блокировки стоит круглый вариант. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-steps-ios-6">Что видно на экране</label><textarea id="n-widget-steps-ios-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-steps-ios#7" data-hash="007d36ce">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Посмотри на виджет в день без шагов или без доступа к шагам.</li><li>Пройди пару минут с телефоном, открой Бу и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>Без шагов виджет не белый и не пустой. Число шагов в виджете выросло само, ставить виджет заново не пришлось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-steps-ios-7">Что видно на экране</label><textarea id="n-widget-steps-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — список дел»</h2>
+<section class="card" data-key="widget-tasklist-ios#8" data-hash="cf2b5d48">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Запомни, сколько монет в Профиле (справа вверху).</li><li>Нажми галочку у дела в «Бу — список дел».</li><li>Открой таймлайн в Бу и снова посмотри монеты.</li></ol>
+<h3>Что должно получиться</h3><p>Дело закрыто сразу и на таймлайне тоже. Монет стало больше ровно на награду за одно дело.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-tasklist-ios-8">Что видно на экране</label><textarea id="n-widget-tasklist-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-tasklist-ios#9" data-hash="ad25ef28">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — список дел».</li><li>Поставь по очереди маленький, средний и большой варианты на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Ставится каждый вариант: маленький, средний и большой. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-tasklist-ios-9">Что видно на экране</label><textarea id="n-widget-tasklist-ios-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-tasklist-ios#10" data-hash="919cc46d">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Посмотри на виджет в день без дел.</li><li>Добавь в Бу дело на сегодня и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>Без дел виджет не белый и не пустой. Новое дело появилось в виджете само, ставить виджет заново не пришлось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-tasklist-ios-10">Что видно на экране</label><textarea id="n-widget-tasklist-ios-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — день таймлайна»</h2>
+<section class="card" data-key="widget-timeline-day-ios#9" data-hash="c5a1ccac">
+<div class="body">
+<h3>Что сделать</h3><ol><li>В «Бу — день таймлайна» полистай дни стрелками.</li><li>Нажми галочку у дела, потом нажми на другое дело.</li></ol>
+<h3>Что должно получиться</h3><p>Стрелки листают дни. Галочка закрывает дело, тап по делу раскрывает шаги.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-timeline-day-ios-9">Что видно на экране</label><textarea id="n-widget-timeline-day-ios-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-timeline-day-ios#10" data-hash="ad063f53">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — день таймлайна».</li><li>Поставь большой вариант на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Большой вариант ставится. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-timeline-day-ios-10">Что видно на экране</label><textarea id="n-widget-timeline-day-ios-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-timeline-day-ios#11" data-hash="c3e2735c">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Пролистай виджет на день без дел.</li><li>Добавь в Бу дело на этот день и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>День без дел: виджет не белый и не пустой. Новое дело появилось в этом дне виджета само, ставить виджет заново не пришлось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-timeline-day-ios-11">Что видно на экране</label><textarea id="n-widget-timeline-day-ios-11"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — матрица»</h2>
+<section class="card" data-key="widget-timeline-matrix-ios#8" data-hash="4cee1e3a">
+<div class="body">
+<h3>Что сделать</h3><ol><li>В «Бу — матрица» нажми на дело.</li><li>Отметь шаг.</li><li>Сравни с матрицей в Бу.</li></ol>
+<h3>Что должно получиться</h3><p>Шаги раскрылись, шаг отмечается. Дело в том же квадранте, что и в приложении.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-timeline-matrix-ios-8">Что видно на экране</label><textarea id="n-widget-timeline-matrix-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-timeline-matrix-ios#9" data-hash="614597d1">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — матрица».</li><li>Поставь большой вариант на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Большой вариант ставится. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-timeline-matrix-ios-9">Что видно на экране</label><textarea id="n-widget-timeline-matrix-ios-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-timeline-matrix-ios#10" data-hash="13644cb0">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Посмотри на виджет, когда в квадрантах нет дел.</li><li>Добавь в Бу дело на сегодня, на таймлайне в виде «Матрица» разложи его в любой квадрант и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>Без дел виджет не белый и не пустой. Дело появилось в этом квадранте виджета само, ставить виджет заново не пришлось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-timeline-matrix-ios-10">Что видно на экране</label><textarea id="n-widget-timeline-matrix-ios-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — месяц таймлайна»</h2>
+<section class="card" data-key="widget-timeline-month-ios#8" data-hash="0e056ee9">
+<div class="body">
+<h3>Что сделать</h3><ol><li>В «Бу — месяц таймлайна» полистай месяцы стрелками.</li><li>Нажми на число.</li></ol>
+<h3>Что должно получиться</h3><p>Стрелки листают месяцы, тап открывает именно этот день.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-timeline-month-ios-8">Что видно на экране</label><textarea id="n-widget-timeline-month-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-timeline-month-ios#9" data-hash="508771b6">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — месяц таймлайна».</li><li>Поставь большой вариант на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Большой вариант ставится. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-timeline-month-ios-9">Что видно на экране</label><textarea id="n-widget-timeline-month-ios-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-timeline-month-ios#10" data-hash="ac17daf6">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Пролистай виджет на месяц без дел.</li><li>Добавь в Бу дело на любой день этого месяца и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>Месяц без дел: виджет не белый и не пустой. Дело появилось у этого дня в виджете само, ставить виджет заново не пришлось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-timeline-month-ios-10">Что видно на экране</label><textarea id="n-widget-timeline-month-ios-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — неделя таймлайна»</h2>
+<section class="card" data-key="widget-timeline-week-ios#9" data-hash="e6cb8b9a">
+<div class="body">
+<h3>Что сделать</h3><ol><li>В «Бу — неделя таймлайна» полистай недели стрелками.</li><li>Нажми на день.</li><li>Раскрой дело и отметь шаг.</li></ol>
+<h3>Что должно получиться</h3><p>Стрелки листают недели, тап открывает именно этот день, шаг отмечается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-timeline-week-ios-9">Что видно на экране</label><textarea id="n-widget-timeline-week-ios-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-timeline-week-ios#10" data-hash="c0a927cc">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — неделя таймлайна».</li><li>Поставь большой вариант на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Большой вариант ставится. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-timeline-week-ios-10">Что видно на экране</label><textarea id="n-widget-timeline-week-ios-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-timeline-week-ios#11" data-hash="2c9d3d22">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Пролистай виджет на неделю без дел.</li><li>Добавь в Бу дело на любой день этой недели и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>Неделя без дел: виджет не белый и не пустой. Дело появилось в этом дне виджета само, ставить виджет заново не пришлось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-timeline-week-ios-11">Что видно на экране</label><textarea id="n-widget-timeline-week-ios-11"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — месяц трекера»</h2>
+<section class="card" data-key="widget-tracker-month-ios#5" data-hash="8c6af6f1">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на «Бу — месяц трекера» и выбери «Изменить виджет».</li><li>Выбери трекер.</li><li>Перезагрузи телефон.</li></ol>
+<h3>Что должно получиться</h3><p>В списке твои трекеры. После перезагрузки выбран тот же трекер.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-tracker-month-ios-5">Что видно на экране</label><textarea id="n-widget-tracker-month-ios-5"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-tracker-month-ios#6" data-hash="404959bf">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Посмотри, с какого дня начинается неделя в виджете.</li><li>Сравни с настройкой «Начало недели» в Бу.</li></ol>
+<h3>Что должно получиться</h3><p>Первый день недели совпадает.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-tracker-month-ios-6">Что видно на экране</label><textarea id="n-widget-tracker-month-ios-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-tracker-month-ios#7" data-hash="63d763c2">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — месяц трекера».</li><li>Поставь средний вариант на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Средний вариант ставится. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-tracker-month-ios-7">Что видно на экране</label><textarea id="n-widget-tracker-month-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-tracker-month-ios#8" data-hash="356f9ebd">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь виджет и не выбирай трекер: он сам возьмёт первый. Посмотри на него.</li><li>Долго нажми на виджет → «Изменить виджет» и выбери трекер.</li><li>Отметь этот трекер за сегодня в Бу и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>Без выбора виджет не белый и не пустой, показывает первый трекер. Сегодняшний день в виджете отмечен сам, ставить виджет заново не пришлось.</p>
+<p class="note">Пустой вид (когда нечего показывать) без удаления данных не проверить, поэтому проверяется обычный.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-tracker-month-ios-8">Что видно на экране</label><textarea id="n-widget-tracker-month-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджет «Бу — трекеры»</h2>
+<section class="card" data-key="widget-trackers-ios#6" data-hash="09c64ffe">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Нажми квадратик в «Бу — трекеры», потом ещё раз и снова отметь.</li><li>Открой трекеры в Бу.</li></ol>
+<h3>Что должно получиться</h3><p>Отметка ставится и снимается сразу. В приложении отметка та же.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-trackers-ios-6">Что видно на экране</label><textarea id="n-widget-trackers-ios-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-trackers-ios#7" data-hash="cd2b4fbc">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Добавить виджет» и найди «Бу — трекеры».</li><li>Поставь по очереди маленький, средний и большой варианты на рабочий стол.</li><li>Включи тёмное оформление: Настройки iPhone → Экран и яркость → «Тёмное». Посмотри на виджет ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Ставится каждый вариант: маленький, средний и большой. Текст не обрезан, в светлом и тёмном оформлении читается.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-trackers-ios-7">Что видно на экране</label><textarea id="n-widget-trackers-ios-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-trackers-ios#8" data-hash="42140924">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Посмотри на виджет, когда трекеров нет.</li><li>Заведи в Бу трекер привычки и вернись на рабочий стол.</li></ol>
+<h3>Что должно получиться</h3><p>Без трекеров виджет не белый и не пустой. Новый трекер появился в виджете сам, ставить виджет заново не пришлось.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widget-trackers-ios-8">Что видно на экране</label><textarea id="n-widget-trackers-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Виджеты iPhone: общее</h2>
+<section class="card" data-key="widgets-ios-core#11" data-hash="fab21814">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Поставь несколько виджетов Бу.</li><li>Обнови Бу до новой сборки.</li><li>Посмотри на виджеты.</li></ol>
+<h3>Что должно получиться</h3><p>Все виджеты показывают данные, а не пустой квадрат или заглушку.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widgets-ios-core-11">Что видно на экране</label><textarea id="n-widgets-ios-core-11"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widgets-ios-core#12" data-hash="03b6646f">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Долго нажми на пустое место рабочего стола → «Изменить» в левом верхнем углу → «Настроить» → «Тонированный».</li><li>Посмотри на виджеты Бу.</li><li>Там же выбери «Тёмный» и посмотри ещё раз.</li></ol>
+<h3>Что должно получиться</h3><p>Фон карточек не залит сплошным цветом, текст читается.</p>
+<p class="note">Названия пунктов в этом меню могут немного отличаться.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="bad"><label for="n-widgets-ios-core-12">Что видно на экране</label><textarea id="n-widgets-ios-core-12"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>Нужен Android</h2>
+<p class="note" id="android">Проверок, которым нужен Android-телефон: 91. Здесь их нет.</p>
+<div class="end">
+<button type="button" id="copy">Скопировать итог</button>
+<p id="copied" aria-live="polite"></p>
+<textarea id="report" readonly aria-label="Итог"></textarea>
+<button type="button" id="reset">Начать заново</button>
+</div>
+</main>
+<script>
+(function(){
+  var KEY='boo_device_quiz_v1';
+  var LABEL={ok:'Работает',bad:'Не работает',later:'Не сейчас'};
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function entry(c){
+    var k=c.getAttribute('data-key'),h=c.getAttribute('data-hash'),s=state[k];
+    if(!s||s.h!==h){s={h:h,a:'',note:'',shot:false};state[k]=s;}
+    return s;
+  }
+  function paint(c){
+    var s=entry(c);
+    c.setAttribute('data-answer',s.a||'');
+    [].forEach.call(c.querySelectorAll('.answers button'),function(b){
+      b.setAttribute('aria-pressed',b.getAttribute('data-a')===s.a?'true':'false');
+    });
+  }
+  function count(){
+    var done=0,later=0;
+    cards.forEach(function(c){var a=entry(c).a;if(a==='ok'||a==='bad')done++;if(a==='later')later++;});
+    var t='Пройдено '+done+' из '+cards.length;
+    if(later)t+=' · не сейчас: '+later;
+    document.getElementById('count').textContent=t;
+    return t;
+  }
+  cards.forEach(function(c){
+    var s=entry(c),ta=c.querySelector('textarea'),cb=c.querySelector('input[type=checkbox]');
+    ta.value=s.note||'';cb.checked=!!s.shot;
+    paint(c);
+    [].forEach.call(c.querySelectorAll('.answers button'),function(b){
+      b.addEventListener('click',function(){
+        var s=entry(c),a=b.getAttribute('data-a');
+        s.a=(s.a===a)?'':a;save();paint(c);count();
+      });
+    });
+    ta.addEventListener('input',function(){entry(c).note=ta.value;save();});
+    cb.addEventListener('change',function(){entry(c).shot=cb.checked;save();});
+  });
+  count();
+  function report(){
+    var lines=['Проверки на телефоне. '+count(),'id | сценарий | ответ | заметка | скрин'];
+    cards.forEach(function(c){
+      var s=entry(c),k=c.getAttribute('data-key').split('#');
+      var line=k[0]+' | '+k[1]+' | '+(LABEL[s.a]||'без ответа');
+      if(s.a==='bad'){
+        line+=' | '+((s.note||'').replace(/\s+/g,' ').trim()||'без заметки')+' | '+(s.shot?'есть скрин':'скрина нет');
+      }
+      lines.push(line);
+    });
+    return lines.join('\n');
+  }
+  function said(t){document.getElementById('copied').textContent=t;}
+  document.getElementById('copy').addEventListener('click',function(){
+    var text=report(),box=document.getElementById('report');
+    box.value=text;
+    function fallback(){
+      box.style.display='block';box.focus();box.select();
+      var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+      said(ok?'Итог скопирован':'Итог ниже — выдели и скопируй');
+    }
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){said('Итог скопирован');},fallback);
+      }else{fallback();}
+    }catch(e){fallback();}
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    if(!window.confirm('Стереть все ответы на этой странице?'))return;
+    state={};save();
+    cards.forEach(function(c){c.querySelector('textarea').value='';c.querySelector('input[type=checkbox]').checked=false;paint(c);});
+    count();said('');
+  });
+})();
+</script>
+</body>
+</html>
