@@ -7,8 +7,8 @@
 <title>Проверки на телефоне</title>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#F8F5EE;--surface:#FFFFFF;--sunken:#F4F1EA;--text:#1C1914;--muted:#72706D;--line:#E2E1E1;--accent:#4A6C58;--on-accent:#FFFFFF;--accent-text:#4A6C58;--warm:#8E5634;--on-warm:#FFFFFF;}
-@media (prefers-color-scheme: dark){:root{--bg:#111315;--surface:#1A1D21;--sunken:#22262B;--text:#EAE8E3;--muted:#B0AFAD;--line:#404244;--accent:#6B9A82;--on-accent:#111315;--accent-text:#6B9A82;--warm:#D4956E;--on-warm:#111315;}}
+:root{--bg:#F8F5EE;--surface:#FFFFFF;--sunken:#F4F1EA;--text:#1C1914;--muted:#72706D;--line:#E2E1E1;--accent:#4A6C58;--on-accent:#FFFFFF;--accent-text:#4A6C58;--warm:#8E5634;--on-warm:#FFFFFF;--honey:#8F730B;--on-honey:#FFFFFF;--honey-soft:#FFF1B8;}
+@media (prefers-color-scheme: dark){:root{--bg:#111315;--surface:#1A1D21;--sunken:#22262B;--text:#EAE8E3;--muted:#B0AFAD;--line:#404244;--accent:#6B9A82;--on-accent:#111315;--accent-text:#6B9A82;--warm:#D4956E;--on-warm:#111315;--honey:#C9A20F;--on-honey:#111315;--honey-soft:#2E2810;}}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-style:normal}
 main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
@@ -22,6 +22,9 @@ p{margin:0 0 8px}
 .card ol{margin:0;padding-left:22px}
 .card li{margin:0 0 4px}
 .note{color:var(--muted);font-size:15px;margin-top:8px}
+.card.after{background:var(--honey-soft);border:3px solid #C9A20F}
+.card.after h3,.card.after .note{color:var(--text)}
+.tag{display:inline-block;background:var(--honey);color:var(--on-honey);font-weight:700;font-size:15px;border-radius:10px;padding:4px 10px;margin:0 0 10px}
 .answers{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 button{font:inherit;font-weight:600;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--sunken);color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .answers button{flex:1 1 30%}
@@ -45,7 +48,7 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 <body>
 <main>
 <h1>Проверки на телефоне</h1>
-<p class="lead">Что не получается проверить сейчас — «Не сейчас».</p>
+<p class="lead">Что не получается проверить сейчас — «Не сейчас». Жёлтые — тоже «Не сейчас»: на сборке 240 их ещё нет.</p>
 <div class="bar" id="count" aria-live="polite">Пройдено 0 из 126</div>
 <h2>Свои данные у каждого аккаунта</h2>
 <section class="card" data-key="account-space#10" data-hash="52d730d5">
@@ -67,7 +70,8 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 <div class="bad"><label for="n-backup-10">Что видно на экране</label><textarea id="n-backup-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
 <h2>Чат с Бу</h2>
-<section class="card" data-key="boo-chat#9" data-hash="abd1ac49">
+<section class="card after" data-key="boo-chat#9" data-hash="abd1ac49">
+<p class="tag">Пройти на сборке новее 240</p>
 <div class="body">
 <h3>Что сделать</h3><ol><li>Напиши Бу в чате и сверни приложение, не дожидаясь ответа.</li><li>Повтори то же в тихие часы.</li></ol>
 <h3>Что должно получиться</h3><p>При свёрнутом чате приходит пуш «Бу ответил». Тихие часы соблюдаются.</p>
@@ -94,7 +98,8 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 <div class="bad"><label for="n-coins-9">Что видно на экране</label><textarea id="n-coins-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
 <h2>Доступ по тарифу</h2>
-<section class="card" data-key="entitlement#6" data-hash="448b6827">
+<section class="card after" data-key="entitlement#6" data-hash="448b6827">
+<p class="tag">Пройти на сборке новее 240</p>
 <div class="body">
 <h3>Что сделать</h3><ol><li>Открой мягкий экран на iPhone.</li><li>Открой его же в браузере.</li></ol>
 <h3>Что должно получиться</h3><p>В обоих местах мягкий экран выглядит как в макете.</p>
@@ -103,7 +108,8 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 <div class="bad"><label for="n-entitlement-6">Что видно на экране</label><textarea id="n-entitlement-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
 <h2>Таблетки</h2>
-<section class="card" data-key="meds#9" data-hash="96664c38">
+<section class="card after" data-key="meds#9" data-hash="96664c38">
+<p class="tag">Пройти на сборке новее 240</p>
 <div class="body">
 <h3>Что сделать</h3><ol><li>Дождись на iPhone пуша о таблетке и нажми в нём «Принято».</li><li>В другом пуше о таблетке нажми «Отложить».</li></ol>
 <h3>Что должно получиться</h3><p>Кнопки отмечают именно это время приёма и именно этого человека.</p>
@@ -112,7 +118,8 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 <div class="bad"><label for="n-meds-9">Что видно на экране</label><textarea id="n-meds-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
 <h2>Напоминания</h2>
-<section class="card" data-key="notifications#9" data-hash="8470ff13">
+<section class="card after" data-key="notifications#9" data-hash="8470ff13">
+<p class="tag">Пройти на сборке новее 240</p>
 <div class="body">
 <h3>Что сделать</h3><ol><li>Дождись на iPhone напоминания и нажми в нём «Сделано».</li><li>В другом напоминании нажми «Отложить».</li></ol>
 <h3>Что должно получиться</h3><p>Нажатие доходит до приложения и срабатывает.</p>
@@ -121,7 +128,8 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 <div class="bad"><label for="n-notifications-9">Что видно на экране</label><textarea id="n-notifications-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
 <h2>Мысли в паркинге</h2>
-<section class="card" data-key="parking-thoughts#4" data-hash="5361e5a0">
+<section class="card after" data-key="parking-thoughts#4" data-hash="5361e5a0">
+<p class="tag">Пройти на сборке новее 240</p>
 <div class="body">
 <h3>Что сделать</h3><ol><li>Поставь напоминание на мысль и дождись его времени.</li><li>Поставь напоминание на другую мысль и удали её или отправь в корзину.</li></ol>
 <h3>Что должно получиться</h3><p>В первом случае на iPhone приходит пуш. Во втором напоминание снято.</p>
@@ -129,7 +137,8 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 <div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
 <div class="bad"><label for="n-parking-thoughts-4">Что видно на экране</label><textarea id="n-parking-thoughts-4"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
-<section class="card" data-key="parking-thoughts#7" data-hash="7a6b780e">
+<section class="card after" data-key="parking-thoughts#7" data-hash="7a6b780e">
+<p class="tag">Пройти на сборке новее 240</p>
 <div class="body">
 <h3>Что сделать</h3><ol><li>В другом приложении нажми «Поделиться» и отправь запись в Бу.</li><li>Отправь ту же запись ещё раз.</li><li>Открой паркинг в Бу.</li></ol>
 <h3>Что должно получиться</h3><p>В паркинге одна мысль, второй такой же нет.</p>
@@ -139,7 +148,8 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 <div class="bad"><label for="n-parking-thoughts-7">Что видно на экране</label><textarea id="n-parking-thoughts-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
 <h2>Квесты и подсказки</h2>
-<section class="card" data-key="quest#10" data-hash="1590feda">
+<section class="card after" data-key="quest#10" data-hash="1590feda">
+<p class="tag">Пройти на сборке новее 240</p>
 <div class="body">
 <h3>Что сделать</h3><ol><li>Открой таймлайн на виде «Месяц».</li><li>Открой вкладку Бу → «Квесты» вверху справа → мир «Мой день» → уровень «Первое дело» → задание «На завтра».</li></ol>
 <h3>Что должно получиться</h3><p>Пальчик ведёт обходным путём: зажать вкладку «Таймлайн», выбрать «День», открыть карточку дела.</p>
@@ -148,7 +158,8 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 <div class="bad"><label for="n-quest-10">Что видно на экране</label><textarea id="n-quest-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
 <h2>Настройки</h2>
-<section class="card" data-key="settings#9" data-hash="f75679a6">
+<section class="card after" data-key="settings#9" data-hash="f75679a6">
+<p class="tag">Пройти на сборке новее 240</p>
 <div class="body">
 <h3>Что сделать</h3><ol><li>Включи замок приложения: Face ID или код телефона.</li><li>Закрой приложение, открой и разблокируй.</li><li>Смени значок приложения.</li></ol>
 <h3>Что должно получиться</h3><p>Замок запирает и открывает без зацикливания. Значок на рабочем столе меняется.</p>
@@ -158,7 +169,8 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 <div class="bad"><label for="n-settings-9">Что видно на экране</label><textarea id="n-settings-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
 <h2>Друзья и общие календари</h2>
-<section class="card" data-key="shared-calendar#9" data-hash="2253a3e3">
+<section class="card after" data-key="shared-calendar#9" data-hash="2253a3e3">
+<p class="tag">Пройти на сборке новее 240</p>
 <div class="body">
 <h3>Что сделать</h3><ol><li>Нужны два телефона.</li><li>С первого отправь приглашение по ссылке, на втором открой ссылку и вступи.</li><li>Заведи общее дело.</li><li>Отметь его на одном из телефонов.</li></ol>
 <h3>Что должно получиться</h3><p>Общее дело и отметка сходятся на обоих телефонах без дублей. Второму приходит пуш «сделано».</p>
@@ -207,7 +219,8 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 <div class="bad"><label for="n-sync-spaces-11">Что видно на экране</label><textarea id="n-sync-spaces-11"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
 <h2>Детали дела</h2>
-<section class="card" data-key="task-card#10" data-hash="3f427ab9">
+<section class="card after" data-key="task-card#10" data-hash="3f427ab9">
+<p class="tag">Пройти на сборке новее 240</p>
 <div class="body">
 <h3>Что сделать</h3><ol><li>В деле прикрепи фото с камеры, фото из галереи и документ из «Файлов».</li><li>Открой каждое вложение.</li><li>Убери вложение.</li></ol>
 <h3>Что должно получиться</h3><p>Всё прикрепляется и открывается. Вложение убирается, при этом есть «Отменить».</p>
@@ -225,7 +238,8 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 <div class="bad"><label for="n-timeline-3">Что видно на экране</label><textarea id="n-timeline-3"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
 <h2>Картинка дня на экране блокировки</h2>
-<section class="card" data-key="wallpaper#8" data-hash="44d58366">
+<section class="card after" data-key="wallpaper#8" data-hash="44d58366">
+<p class="tag">Пройти на сборке новее 240</p>
 <div class="body">
 <h3>Что сделать</h3><ol><li>Нужен iPhone с настроенной автоматизацией «Бу закрывается».</li><li>Закрой Бу.</li><li>Посмотри на экран блокировки.</li></ol>
 <h3>Что должно получиться</h3><p>Обои на экране блокировки сменились на свежую картинку дня, а не на прошлую.</p>
