@@ -50,7 +50,7 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 <main>
 <h1>Проверки на телефоне</h1>
 <p class="lead">Что не получается проверить сейчас — «Не сейчас». Шаг написан непонятно — «Непонятно написано». Под каждой проверкой можно написать заметку своими словами. Жёлтые — тоже «Не сейчас»: на сборке 240 их ещё нет.</p>
-<div class="bar" id="count" aria-live="polite">Пройдено 0 из 127</div>
+<div class="bar" id="count" aria-live="polite">Пройдено 0 из 135</div>
 <h2>Свои данные у каждого аккаунта</h2>
 <section class="card" data-key="account-space#10" data-hash="52d730d5">
 <div class="body">
@@ -120,7 +120,7 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 <div class="comment"><label for="n-meds-9">Заметка: что видно на экране или что непонятно</label><textarea id="n-meds-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
 <h2>Напоминания</h2>
-<section class="card after" data-key="notifications#9" data-hash="8470ff13">
+<section class="card after" data-key="notifications#9" data-hash="191384d3">
 <p class="tag">Пройти на сборке новее 240</p>
 <div class="body">
 <h3>Что сделать</h3><ol><li>Дождись на iPhone напоминания и нажми в нём «Сделано».</li><li>В другом напоминании нажми «Отложить».</li></ol>
@@ -129,17 +129,36 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 <div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="unclear" aria-pressed="false">Непонятно написано</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
 <div class="comment"><label for="n-notifications-9">Заметка: что видно на экране или что непонятно</label><textarea id="n-notifications-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
-<h2>Мысли в паркинге</h2>
-<section class="card after" data-key="parking-thoughts#4" data-hash="5361e5a0">
+<h2>Листок мысли: разметка, записки, рисунок</h2>
+<section class="card after" data-key="parking-leaf#4" data-hash="d1d4716c">
 <p class="tag">Пройти на сборке новее 240</p>
 <div class="body">
-<h3>Что сделать</h3><ol><li>Поставь напоминание на мысль и дождись его времени.</li><li>Поставь напоминание на другую мысль и удали её или отправь в корзину.</li></ol>
-<h3>Что должно получиться</h3><p>В первом случае на iPhone приходит пуш. Во втором напоминание снято.</p>
+<h3>Что сделать</h3><ol><li>Открой мысль или дело с записками и нажми крестик у записки чуть за краем бумаги, в правом верхнем углу.</li><li>Сделай то же с рисунком в мысли.</li></ol>
+<h3>Что должно получиться</h3><p>Крестик торчит за угол, нажатие за краем бумаги срабатывает, записка или рисунок снимаются, остальные записки стоят на своих местах.</p>
 </div>
 <div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="unclear" aria-pressed="false">Непонятно написано</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
-<div class="comment"><label for="n-parking-thoughts-4">Заметка: что видно на экране или что непонятно</label><textarea id="n-parking-thoughts-4"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+<div class="comment"><label for="n-parking-leaf-4">Заметка: что видно на экране или что непонятно</label><textarea id="n-parking-leaf-4"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
-<section class="card after" data-key="parking-thoughts#7" data-hash="7a6b780e">
+<section class="card after" data-key="parking-leaf#5" data-hash="e5db3216">
+<p class="tag">Пройти на сборке новее 240</p>
+<div class="body">
+<h3>Что сделать</h3><ol><li>Открой мысль и нарисуй от руки высокий, вытянутый вверх рисунок.</li><li>Закрой рисунок и посмотри на листок мысли.</li></ol>
+<h3>Что должно получиться</h3><p>Рисунок в листке виден целиком, в своих пропорциях, а не сплющенной полосой.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="unclear" aria-pressed="false">Непонятно написано</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="comment"><label for="n-parking-leaf-5">Заметка: что видно на экране или что непонятно</label><textarea id="n-parking-leaf-5"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card after" data-key="parking-leaf#6" data-hash="b53e4556">
+<p class="tag">Пройти на сборке новее 240</p>
+<div class="body">
+<h3>Что сделать</h3><ol><li>Открой мысль, начни пункт списка («1.» или «•») и нажми «Ввод».</li><li>Нажми «Ввод» ещё раз на пустом пункте.</li><li>Поставь галочку у пункта и поправь его текст, потом нажми на раскрывающийся блок.</li><li>Посмотри на панель разметки над клавиатурой.</li></ol>
+<h3>Что должно получиться</h3><p>Новая строка продолжает список и номер, на пустом пункте список заканчивается. Текст пункта с галочкой правится, блок раскрывается нажатием. На панели видны «1.», крупная «•», ☐, «&gt;», «→».</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="unclear" aria-pressed="false">Непонятно написано</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="comment"><label for="n-parking-leaf-6">Заметка: что видно на экране или что непонятно</label><textarea id="n-parking-leaf-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<h2>«Поделиться» в Бу из других приложений</h2>
+<section class="card after" data-key="parking-share#2" data-hash="544976d4">
 <p class="tag">Пройти на сборке новее 240</p>
 <div class="body">
 <h3>Что сделать</h3><ol><li>В другом приложении нажми «Поделиться» и отправь запись в Бу.</li><li>Отправь ту же запись ещё раз.</li><li>Открой паркинг в Бу.</li></ol>
@@ -147,16 +166,53 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 <p class="note">Если запись прервалась на полпути, мысль появляется целиком при следующем открытии Бу. Если Бу нет в списке «Поделиться» — «Не сейчас».</p>
 </div>
 <div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="unclear" aria-pressed="false">Непонятно написано</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
-<div class="comment"><label for="n-parking-thoughts-7">Заметка: что видно на экране или что непонятно</label><textarea id="n-parking-thoughts-7"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+<div class="comment"><label for="n-parking-share-2">Заметка: что видно на экране или что непонятно</label><textarea id="n-parking-share-2"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
-<section class="card after" data-key="parking-thoughts#12" data-hash="d1d4716c">
+<h2>Мысли в паркинге</h2>
+<section class="card after" data-key="parking-thoughts#3" data-hash="89b5a2c3">
 <p class="tag">Пройти на сборке новее 240</p>
 <div class="body">
-<h3>Что сделать</h3><ol><li>Открой мысль или дело с записками и нажми крестик у записки чуть за краем бумаги, в правом верхнем углу.</li><li>Сделай то же с рисунком в мысли.</li></ol>
-<h3>Что должно получиться</h3><p>Крестик торчит за угол, нажатие за краем бумаги срабатывает, записка или рисунок снимаются, остальные записки стоят на своих местах.</p>
+<h3>Что сделать</h3><ol><li>Поставь напоминание на мысль и дождись его времени.</li><li>Поставь напоминание на другую мысль и удали её или отправь в корзину.</li></ol>
+<h3>Что должно получиться</h3><p>В первом случае на iPhone приходит пуш. Во втором напоминание снято.</p>
 </div>
 <div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="unclear" aria-pressed="false">Непонятно написано</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
-<div class="comment"><label for="n-parking-thoughts-12">Заметка: что видно на экране или что непонятно</label><textarea id="n-parking-thoughts-12"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+<div class="comment"><label for="n-parking-thoughts-3">Заметка: что видно на экране или что непонятно</label><textarea id="n-parking-thoughts-3"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card after" data-key="parking-thoughts#9" data-hash="bcf38211">
+<p class="tag">Пройти на сборке новее 240</p>
+<div class="body">
+<h3>Что сделать</h3><ol><li>Создай в папке паркинга дело и назначь ему день.</li><li>Открой эту папку.</li><li>Отметь дело сделанным на ленте дня и снова открой папку.</li></ol>
+<h3>Что должно получиться</h3><p>После назначения дня дело остаётся в своей папке с чипом дня и не выглядит сделанным. После отметки «сделано» оно из папки уходит само.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="unclear" aria-pressed="false">Непонятно написано</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="comment"><label for="n-parking-thoughts-9">Заметка: что видно на экране или что непонятно</label><textarea id="n-parking-thoughts-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card after" data-key="parking-thoughts#11" data-hash="cf6e8f83">
+<p class="tag">Пройти на сборке новее 240</p>
+<div class="body">
+<h3>Что сделать</h3><ol><li>Хочу быстро перейти в подпапку. В паркинге нажми на папку с подпапками, в шторке — «Сама папка».</li><li>Нажми на название папки со стрелкой ▾ вверху и выбери подпапку.</li><li>Вернись, нажми и держи название, веди палец по списку и отпусти на подпапке.</li></ol>
+<h3>Что должно получиться</h3><p>Нужная подпапка открывается: после нажатия на название — со второго касания, при удержании — когда отпускаешь палец. Внутри папки подпапки видны маленькими папками, «+ Подпапка» в конце.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="unclear" aria-pressed="false">Непонятно написано</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="comment"><label for="n-parking-thoughts-11">Заметка: что видно на экране или что непонятно</label><textarea id="n-parking-thoughts-11"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card after" data-key="parking-thoughts#15" data-hash="35bd1c88">
+<p class="tag">Пройти на сборке новее 240</p>
+<div class="body">
+<h3>Что сделать</h3><ol><li>Хочу одним касанием попасть к цветам папок. Открой паркинг и нажми значок «Цвета папок» вверху, рядом с шестерёнкой.</li></ol>
+<h3>Что должно получиться</h3><p>Сразу открывается окно с заголовком «Цвета папок и сфер», без промежуточных экранов. Значок есть, даже если раскладку кнопок вверху меняли раньше.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="unclear" aria-pressed="false">Непонятно написано</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="comment"><label for="n-parking-thoughts-15">Заметка: что видно на экране или что непонятно</label><textarea id="n-parking-thoughts-15"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card after" data-key="parking-thoughts#17" data-hash="ce8cbdd8">
+<p class="tag">Пройти на сборке новее 240</p>
+<div class="body">
+<h3>Что сделать</h3><ol><li>Хочу вынуть подпапку из папки. В паркинге нажми на папку с подпапками.</li><li>В шторке нажми и держи подпапку и перетащи её на строку «Без папки» вверху.</li></ol>
+<h3>Что должно получиться</h3><p>Подпапка стала отдельной папкой в паркинге, шторка не закрылась сама.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="unclear" aria-pressed="false">Непонятно написано</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="comment"><label for="n-parking-thoughts-17">Заметка: что видно на экране или что непонятно</label><textarea id="n-parking-thoughts-17"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
 <h2>Квесты и подсказки</h2>
 <section class="card after" data-key="quest#10" data-hash="1590feda">
@@ -169,7 +225,7 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 <div class="comment"><label for="n-quest-10">Заметка: что видно на экране или что непонятно</label><textarea id="n-quest-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
 <h2>Настройки</h2>
-<section class="card after" data-key="settings#9" data-hash="f75679a6">
+<section class="card after" data-key="settings#9" data-hash="023c5c18">
 <p class="tag">Пройти на сборке новее 240</p>
 <div class="body">
 <h3>Что сделать</h3><ol><li>Включи замок приложения: Face ID или код телефона.</li><li>Закрой приложение, открой и разблокируй.</li><li>Смени значок приложения.</li></ol>
@@ -608,6 +664,14 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 </div>
 <div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="unclear" aria-pressed="false">Непонятно написано</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
 <div class="comment"><label for="n-widget-live-activity-ios-9">Заметка: что видно на экране или что непонятно</label><textarea id="n-widget-live-activity-ios-9"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-live-activity-ios#10" data-hash="82957a1c">
+<div class="body">
+<h3>Что сделать</h3><ol><li>Начни фокус на деле с шагами, когда за ним в дне есть ещё дело.</li><li>Отметь все шаги на баннере на экране блокировки.</li></ol>
+<h3>Что должно получиться</h3><p>Над кнопками «Нет» и «Да» одна строка Бу с названием следующего дела, например «Дальше: Прогулка» или «Дальше Прогулка, начнем?» — по стилю текста из настроек уведомлений.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="unclear" aria-pressed="false">Непонятно написано</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="comment"><label for="n-widget-live-activity-ios-10">Заметка: что видно на экране или что непонятно</label><textarea id="n-widget-live-activity-ios-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
 <h2>Виджет «Бу — таблетки»</h2>
 <section class="card" data-key="widget-meds-ios#9" data-hash="bb6e599a">
@@ -1107,10 +1171,10 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 <div class="comment"><label for="n-widget-tracker-month-ios-8">Заметка: что видно на экране или что непонятно</label><textarea id="n-widget-tracker-month-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
 <h2>Виджет «Бу — трекеры»</h2>
-<section class="card" data-key="widget-trackers-ios#6" data-hash="09c64ffe">
+<section class="card" data-key="widget-trackers-ios#6" data-hash="ecbf784b">
 <div class="body">
-<h3>Что сделать</h3><ol><li>Нажми квадратик в «Бу — трекеры», потом ещё раз и снова отметь.</li><li>Открой трекеры в Бу.</li></ol>
-<h3>Что должно получиться</h3><p>Отметка ставится и снимается сразу. В приложении отметка та же.</p>
+<h3>Что сделать</h3><ol><li>Хочу отметить трекер прямо на виджете. Нажми на трекер в «Бу — трекеры» на рабочем столе.</li><li>Нажми на него ещё раз, потом открой трекеры в Бу.</li></ol>
+<h3>Что должно получиться</h3><p>Первое нажатие ставит отметку за сегодня, приложение не открывается. Второе снимает. В приложении отметка та же, что на виджете.</p>
 </div>
 <div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="unclear" aria-pressed="false">Непонятно написано</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
 <div class="comment"><label for="n-widget-trackers-ios-6">Заметка: что видно на экране или что непонятно</label><textarea id="n-widget-trackers-ios-6"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
@@ -1130,6 +1194,14 @@ textarea{width:100%;min-height:88px;font:inherit;padding:10px 12px;border-radius
 </div>
 <div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="unclear" aria-pressed="false">Непонятно написано</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
 <div class="comment"><label for="n-widget-trackers-ios-8">Заметка: что видно на экране или что непонятно</label><textarea id="n-widget-trackers-ios-8"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
+</section>
+<section class="card" data-key="widget-trackers-ios#10" data-hash="85ca116a">
+<div class="body">
+<h3>Что сделать</h3><ol><li>В Бу открой настройки таймлайна → «Конец дня и перенос несделанного» и поставь «Когда заканчивается день» на 3:00.</li><li>Ночью, после полуночи и до 3:00, отметь трекер в «Бу — трекеры».</li><li>Открой трекеры в Бу и посмотри, в какой день легла отметка.</li></ol>
+<h3>Что должно получиться</h3><p>Отметка стоит в той же клетке, что «сегодня» в приложении (вчерашняя дата), а не в завтрашней. После 3:00 «сегодня» в виджете переезжает на новый день само.</p>
+</div>
+<div class="answers"><button type="button" data-a="ok" aria-pressed="false">Работает</button><button type="button" data-a="bad" aria-pressed="false">Не работает</button><button type="button" data-a="unclear" aria-pressed="false">Непонятно написано</button><button type="button" data-a="later" aria-pressed="false">Не сейчас</button></div>
+<div class="comment"><label for="n-widget-trackers-ios-10">Заметка: что видно на экране или что непонятно</label><textarea id="n-widget-trackers-ios-10"></textarea><label class="shot"><input type="checkbox"> Есть скрин</label></div>
 </section>
 <h2>Виджеты iPhone: общее</h2>
 <section class="card" data-key="widgets-ios-core#11" data-hash="fab21814">
